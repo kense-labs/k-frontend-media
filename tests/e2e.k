@@ -11,5 +11,8 @@ fn main() {
 
     let miss = frontend_media::match_media(1280, 600, 1024, false, false);
     assert(miss.ok && !miss.matches);
+    assert(frontend_media::media_diagnostic(0) == "ok");
+    assert(frontend_media::media_diagnostic(1) == "invalid_media_query_bounds");
+    assert(frontend_media::media_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }
