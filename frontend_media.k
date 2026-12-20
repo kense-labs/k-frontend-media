@@ -1,7 +1,7 @@
 namespace frontend_media;
 
 import std;
-import .internal.core;
+import .internal.frontend_media_core;
 
 struct MediaMatch {
     ok:      bool = false,
@@ -16,7 +16,7 @@ fn media_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn match_media(viewport_w: i64, min_w: i64, max_w: i64, require_dark: bool, is_dark: bool) -> MediaMatch {
-    if viewport_w <= 0 || !core::valid_range(min_w, max_w) {
+    if viewport_w <= 0 || !frontend_media_core::valid_range(min_w, max_w) {
         return MediaMatch { ok: false, rc: 1, .. };
     }
     let w_ok = viewport_w >= min_w && viewport_w <= max_w;
