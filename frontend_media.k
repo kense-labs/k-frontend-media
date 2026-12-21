@@ -9,13 +9,13 @@ struct MediaMatch {
     matches: bool = false,
 }
 
-fn media_diagnostic(rc: i64) -> const u8[:] {
+inline fn media_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_media_query_bounds"; }
     return "unknown_error";
 }
 
-fn match_media(viewport_w: i64, min_w: i64, max_w: i64, require_dark: bool, is_dark: bool) -> MediaMatch {
+inline fn match_media(viewport_w: i64, min_w: i64, max_w: i64, require_dark: bool, is_dark: bool) -> MediaMatch {
     if viewport_w <= 0 || !frontend_media_core::valid_range(min_w, max_w) {
         return MediaMatch { ok: false, rc: 1, .. };
     }
